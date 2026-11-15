@@ -1,4 +1,4 @@
-# Laboratorio 10 – Procesamiento y análisis de señales EMG
+# Laboratorio 11 – Extracción de características y clasificación de señales ECG
 
 **Curso:** Introducción a las Señales Biomédicas  
 **Universidad:** Universidad Peruana Cayetano Heredia  
@@ -6,115 +6,112 @@
 
 ## 1. Introducción
 
-En este laboratorio se realizó el procesamiento y análisis de señales electromiográficas (EMG) registradas mediante el sistema BITalino. Estas señales permiten estudiar la actividad eléctrica de los músculos durante diferentes condiciones, como el reposo y la contracción muscular.
+En este laboratorio trabajamos con registros electrocardiográficos (ECG) obtenidos con BITalino. El propósito fue identificar los latidos, extraer información de cada uno y comparar distintos algoritmos de aprendizaje automático para reconocer las condiciones en las que se registró la señal.
 
-A partir de los registros obtenidos, se aplicaron técnicas de filtrado, segmentación y extracción de características para identificar patrones de actividad muscular. Asimismo, se evaluaron métodos de clasificación basados en aprendizaje automático y redes neuronales convolucionales (CNN).
+Se analizaron cuatro condiciones: basal, hiperventilación, hipoventilación y aeróbica. Para cada una se contó con registros de las derivaciones D1, D2 y D3, por lo que trabajamos con 12 archivos en total.
 
 ## 2. Objetivos
 
-- Procesar señales EMG para reducir el ruido y facilitar su análisis.
-- Identificar los periodos de actividad muscular mediante técnicas de segmentación.
-- Extraer características temporales y frecuenciales de las señales.
-- Aplicar algoritmos de clasificación LDA, SVM y CNN.
-- Analizar posibles cambios en las características de la señal asociados con la fatiga muscular.
-- Comparar el comportamiento de una CNN utilizando ventanas de diferentes duraciones.
+- Revisar la calidad de los registros y comparar la frecuencia cardíaca entre condiciones.
+- Filtrar las señales ECG para reducir las interferencias presentes en la adquisición.
+- Detectar los picos R y separar los latidos para su análisis.
+- Calcular características de ritmo, morfología, estadística y frecuencia.
+- Comparar cinco clasificadores y evaluar los resultados mediante F1-score macro.
 
 ## 3. Materiales y herramientas
 
-Para el desarrollo del laboratorio se utilizaron:
-
-- Sistema de adquisición BITalino.
-- Electrodos superficiales para el registro EMG.
-- Registros experimentales `BASELINEBRAZO.txt` y `PRUEBABRAZO1.txt`.
+- BITalino (r)evolution y sensor ECG.
+- Registros ECG de las cuatro condiciones en las derivaciones D1, D2 y D3.
 - Google Colab y Python.
-- Bibliotecas NumPy, Pandas, SciPy, Matplotlib, Scikit-learn y TensorFlow/Keras.
+- Bibliotecas NumPy, Pandas, SciPy, Matplotlib, PyWavelets y Scikit-learn.
+
+Los registros fueron adquiridos a **1000 Hz** y con una resolución de **10 bits**.
 
 ## 4. Metodología
 
-### 4.1. Adquisición de señales
+### 4.1. Revisión de los registros
 
-Se trabajó con dos registros de actividad muscular obtenidos mediante BITalino, utilizando una frecuencia de muestreo de 1000 Hz.
-
-Los registros contienen información de la actividad eléctrica del músculo, lo que permitió comparar el comportamiento de la señal durante periodos de reposo y contracción.
+Primero se identificaron los 12 archivos y se revisaron su duración, frecuencia de muestreo, paquetes perdidos y posibles muestras saturadas. También se comparó la frecuencia cardíaca entre condiciones y derivaciones.
 
 ### 4.2. Preprocesamiento
 
-Se aplicaron técnicas de filtrado para disminuir las interferencias presentes en los registros y conservar las componentes relevantes de la señal EMG.
+Se convirtieron las cuentas del ADC a milivoltios. Después se aplicó un filtro pasabanda Butterworth de **0.5 a 40 Hz** y un filtro notch de **60 Hz**, para reducir la deriva de línea base, el ruido de alta frecuencia y la interferencia eléctrica.
 
-Posteriormente, se analizaron las señales mediante representaciones temporales y frecuenciales para observar sus principales características.
+### 4.3. Detección de picos R y segmentación
 
-### 4.3. Segmentación y extracción de características
+Para localizar los latidos se utilizó una versión simplificada del algoritmo de Pan-Tompkins, basada en filtrado, derivada, elevación al cuadrado, integración y detección de picos. A partir de los picos R se calcularon los intervalos RR y la frecuencia cardíaca.
 
-Se utilizó el valor RMS como indicador de la actividad muscular, permitiendo identificar periodos de contracción.
+Cada latido se separó en una ventana de **600 ms**, con 200 ms antes y 400 ms después del pico R. Debido a la frecuencia de muestreo, cada ventana contiene 600 muestras.
 
-En el análisis se detectaron 21 episodios de contracción y se obtuvieron 504 ventanas de 250 ms.
+### 4.4. Extracción de características
 
-También se calcularon características temporales y frecuenciales para describir el comportamiento de la señal y utilizarlas en los modelos de clasificación.
+Se obtuvieron **24 características por latido**, organizadas de la siguiente manera:
 
-### 4.4. Clasificación de señales
+| Grupo de características | Cantidad | Ejemplos |
+|---|---:|---|
+| Ritmo | 3 | RR anterior, RR siguiente y frecuencia cardíaca |
+| Morfológicas | 7 | Amplitudes P, Q, R, S y T; duración Q-S y tiempo R-T |
+| Estadísticas básicas | 5 | Media, mediana, desviación estándar y percentiles |
+| Orden superior | 2 | Asimetría y curtosis |
+| Frecuencia | 7 | FFT, potencia espectral y energías wavelet |
+| **Total** | **24** | |
 
-Se evaluaron diferentes métodos de clasificación:
+Para las características wavelet se empleó la transformada discreta **db4, nivel 6**, de la que se calcularon cuatro energías relativas.
 
-- **LDA:** para analizar la separación de clases mediante combinaciones lineales de las características.
-- **SVM:** para establecer fronteras de decisión entre las clases.
-- **CNN:** para reconocer patrones a partir de representaciones de las señales EMG.
+### 4.5. Clasificación
 
-Adicionalmente, se compararon redes CNN utilizando ventanas de 250 ms y 500 ms.
+Se compararon cinco algoritmos: árbol de decisión, regresión logística, Random Forest, KNN y SVM con kernel RBF. La evaluación principal se hizo mediante validación cruzada agrupando los latidos en bloques de 10 segundos, con el fin de reducir la similitud entre los datos de entrenamiento y prueba.
 
-### 4.5. Análisis de fatiga muscular
-
-Se estudiaron cambios en las características de la señal EMG que podrían estar relacionados con la fatiga muscular, considerando parámetros de amplitud y contenido frecuencial.
-
-Este análisis permitió observar tendencias en los registros, aunque estas no representan por sí solas una confirmación clínica de fatiga.
+Se utilizó especialmente el **F1-score macro**, porque permite comparar el rendimiento en las cuatro clases sin dar mayor peso a la que tiene más latidos.
 
 ## 5. Resultados
 
-El procesamiento permitió identificar los periodos de actividad muscular y extraer características relevantes para su posterior clasificación.
+En el análisis principal se utilizó la derivación **D1**, con **163 latidos válidos**: 35 de basal, 36 de hiperventilación, 33 de hipoventilación y 59 de aeróbica.
 
-| Parámetro | Resultado |
-|---|---|
-| Frecuencia de muestreo | 1000 Hz |
-| Contracciones detectadas | 21 |
-| Ventanas de 250 ms | 504 |
-| Exactitud balanceada CNN (250 ms) | 96.8 % |
-| Exactitud balanceada CNN (500 ms) | 97.6 % |
+No se encontraron paquetes perdidos en los 12 registros. En `Hipoventilacion_D1.txt` se detectaron 70 muestras saturadas y un porcentaje elevado de intervalos RR anómalos, por lo que se tuvo en cuenta esa limitación al interpretar los resultados.
 
-En la comparación realizada, la CNN con ventanas de 500 ms presentó una exactitud balanceada ligeramente superior a la obtenida con ventanas de 250 ms.
+La condición aeróbica presentó la mayor frecuencia cardíaca media en D1, con aproximadamente **103 lpm**, frente a **70 lpm** en basal.
 
-Sin embargo, estos resultados corresponden a etiquetas generadas automáticamente a partir de los registros. Por ello, no deben interpretarse como una validación del modelo en nuevos sujetos ni como evidencia de desempeño clínico.
+Al comparar los modelos y las derivaciones, se obtuvieron los siguientes resultados:
+
+| Derivación | Modelo con mejor F1 macro | F1 macro (promedio ± DE) |
+|---|---|---:|
+| D1 | SVM (RBF) | 0.873 ± 0.099 |
+| D2 | Regresión logística | 0.873 ± 0.085 |
+| D3 | SVM (RBF) | 0.790 ± 0.156 |
+
+En D1, Random Forest obtuvo la mayor exactitud global (**91.0 %**), pero SVM alcanzó un F1 macro mayor. La regresión logística en D2 obtuvo un F1 macro prácticamente igual al de SVM en D1 y mostró una menor variación entre los pliegues.
+
+El cuaderno también incluye las pruebas del cuestionario final: comparación entre derivaciones, condiciones, número de características y umbral de detección de picos R.
 
 ## 6. Conclusiones
 
-- El procesamiento permitió identificar los periodos de contracción muscular y obtener características representativas de la señal EMG.
-- La extracción de características temporales y frecuenciales facilitó el análisis de la actividad muscular y su utilización en diferentes métodos de clasificación.
-- Las redes CNN permitieron reconocer patrones dentro de los registros analizados. En esta evaluación, las ventanas de 500 ms obtuvieron resultados ligeramente superiores a las de 250 ms.
-- El análisis de fatiga permitió explorar posibles variaciones en la actividad muscular; sin embargo, sería necesario contar con más registros y un protocolo específico para establecer conclusiones más sólidas.
-- En general, el laboratorio permitió aplicar técnicas de procesamiento digital de señales y aprendizaje automático al estudio de señales biomédicas reales.
+- El filtrado y la detección de picos R permitieron obtener ventanas de latidos para calcular sus características.
+- Las 24 características ayudaron a resumir la información temporal y espectral del ECG antes de entrenar los clasificadores.
+- **SVM en D1 y regresión logística en D2** obtuvieron el mejor F1 macro promedio (**0.873**). Por calidad de los registros, D2 resultó una alternativa conveniente para el análisis.
+- La condición aeróbica fue la más fácil de diferenciar de la condición basal, principalmente por los cambios en la frecuencia cardíaca.
+- Estos resultados corresponden a registros de un participante y no deben interpretarse como una validación clínica del modelo para otras personas.
 
 ## 7. Archivos del laboratorio
 
-- **`Laboratorio_10_EMG_COMPLETO.ipynb`:** cuaderno con el desarrollo del laboratorio, código, gráficas, ejercicios y resultados.
-- **`BASELINEBRAZO.txt`:** registro EMG utilizado en el análisis.
-- **`PRUEBABRAZO1.txt`:** registro experimental de actividad muscular.
-- **`electrodos_brazo.PNG`:** fotografía de la colocación de los electrodos.
-- **`ploteo_brazo.PNG`:** fotografía del registro experimental.
+- [`LAB11_ECG_Extraccion_Caracteristicas_30102026.ipynb`](LAB11_ECG_Extraccion_Caracteristicas_30102026.ipynb): código, gráficas, respuestas y experimentos del laboratorio.
+- [`Infografia.jpeg`](Infografia.jpeg): resumen visual del procedimiento y los resultados.
 
 ## 8. Ejecución
 
-El laboratorio se encuentra desarrollado en Google Colab:
+[**Abrir Laboratorio 11 en Google Colab**](https://colab.research.google.com/drive/13TMIRYXEkj27-PZRwOd4d_KdXciat2Iv)
 
-[**Abrir Laboratorio 10 en Google Colab**](https://colab.research.google.com/drive/1_4b6LCzWWPBAypdKJrUT7dnn10iuaHbP)
+Para repetir el análisis con los registros reales:
 
-Para revisar los resultados:
+1. Abrir el notebook en Google Colab.
+2. Cargar a la sesión los 12 archivos `.txt` del laboratorio, o subir el ZIP `señales-20261030T160256Z-1-001.zip` **antes de ejecutar la celda de carga de archivos**.
+3. Elegir **Entorno de ejecución → Ejecutar todas** y verificar el mensaje **«datos reales del grupo»**.
+4. Revisar las gráficas, los clasificadores y las respuestas del cuestionario.
+5. Guardar el archivo `caracteristicas_ecg.csv` que se genera en la última celda.
 
-1. Abrir el cuaderno mediante el enlace.
-2. Seleccionar **Entorno de ejecución → Ejecutar todas**.
-3. Revisar las gráficas, características extraídas y resultados de clasificación.
+**Nota:** Los archivos de adquisición originales no están incluidos en esta carpeta. Si no se cargan antes de ejecutar el notebook, este puede utilizar registros simulados para demostración.
 
-El cuaderno incluye los datos necesarios para reproducir el análisis sin tener que cargar manualmente los registros originales.
+## 9. Referencias
 
-## 9. Observaciones
-
-Los resultados fueron obtenidos a partir de los registros experimentales utilizados durante el laboratorio. Debido a que las etiquetas de contracción se estimaron automáticamente, las métricas de clasificación deben interpretarse considerando las limitaciones de este procedimiento.
-
-Para evaluar la capacidad de generalización de los modelos sería necesario incorporar registros adicionales y etiquetas de referencia independientes.
+1. Subba T, Chingtham T. *Comparative Analysis of Machine Learning Algorithms With Advanced Feature Extraction for ECG Signal Classification*. IEEE Access, 2024. DOI: [10.1109/ACCESS.2024.3387041](https://doi.org/10.1109/ACCESS.2024.3387041).
+2. Pan J, Tompkins WJ. *A Real-Time QRS Detection Algorithm*. IEEE Transactions on Biomedical Engineering, 1985.
