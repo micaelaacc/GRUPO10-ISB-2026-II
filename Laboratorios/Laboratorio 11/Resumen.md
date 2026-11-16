@@ -3,8 +3,6 @@
 **Curso:** Introducción a las Señales Biomédicas (ISB) · UPCH · 2026-II
 **Grupo:** 10
 
-![Infografía del laboratorio](Infografía.jpeg)
-
 ## Objetivo
 
 Procesar los registros EEG de nuestro grupo para revisar su calidad, filtrarlos, estudiar la potencia de los ritmos cerebrales, limpiar transitorios con Wavelet-ICA y obtener una tabla de **22 características por época** lista para machine learning. Además, exploramos una clasificación y respondimos cinco preguntas de comparación.
