@@ -61,30 +61,28 @@ Prototipo de bajo costo pensado para personas con esclerosis lateral amiotrófic
 
 <table align="center">
   <tr>
-    <td align="center" valign="top" width="25%">
-      <img src="assets/equipo/micaela.png" width="130" height="130" alt="Foto de Micaela"/><br>
-      <b>Micaela Alejandra Caro Córdova</b><br>
-      <i>Grabó sesiones con OpenSignals y entrenó la red neuronal final.</i><br><br>
-      <a href="mailto:micaela.caro@upch.pe">micaela.caro@upch.pe</a>
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="assets/equipo/franccesca.svg" width="130" height="130" alt="Iniciales de Franccesca"/><br>
-      <b>Franccesca Jazmín Solís Díaz</b><br>
-      <i>Grabó y etiquetó sesiones; apoyó en los datos y el protocolo.</i><br><br>
-      <a href="mailto:franccesca.solis@upch.pe">franccesca.solis@upch.pe</a>
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="assets/equipo/jhamil.png" width="130" height="130" alt="Foto de Jhamil"/><br>
-      <b>Jhamil Alessandro Soto Vera</b><br>
-      <i>Grabó sesiones con Python; hizo el análisis espectral y estadístico.</i><br><br>
-      <a href="mailto:jhamil.soto@upch.pe">jhamil.soto@upch.pe</a>
-    </td>
-    <td align="center" valign="top" width="25%">
-      <img src="assets/equipo/barbara.png" width="130" height="130" alt="Foto de Bárbara"/><br>
-      <b>Bárbara Kassy Zevallos Chávez</b><br>
-      <i>Grabó sesiones con Python; hizo los primeros modelos y la interfaz.</i><br><br>
-      <a href="mailto:barbara.zevallos@upch.pe">barbara.zevallos@upch.pe</a>
-    </td>
+    <td align="center" valign="top" width="25%"><img src="assets/equipo/micaela.png" width="130" height="130" alt="Foto de Micaela"/></td>
+    <td align="center" valign="top" width="25%"><img src="assets/equipo/franccesca.svg" width="130" height="130" alt="Iniciales de Franccesca"/></td>
+    <td align="center" valign="top" width="25%"><img src="assets/equipo/jhamil.png" width="130" height="130" alt="Foto de Jhamil"/></td>
+    <td align="center" valign="top" width="25%"><img src="assets/equipo/barbara.png" width="130" height="130" alt="Foto de Bárbara"/></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><b>Micaela Alejandra Caro Córdova</b></td>
+    <td align="center" valign="top" width="25%"><b>Franccesca Jazmín Solís Díaz</b></td>
+    <td align="center" valign="top" width="25%"><b>Jhamil Alessandro Soto Vera</b></td>
+    <td align="center" valign="top" width="25%"><b>Bárbara Kassy Zevallos Chávez</b></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><i>Grabó sesiones con OpenSignals y entrenó la red neuronal final.</i></td>
+    <td align="center" valign="top" width="25%"><i>Grabó y etiquetó sesiones; apoyó en los datos y el protocolo.</i></td>
+    <td align="center" valign="top" width="25%"><i>Grabó sesiones con Python; hizo el análisis espectral y estadístico.</i></td>
+    <td align="center" valign="top" width="25%"><i>Grabó sesiones con Python; hizo los primeros modelos y la interfaz.</i></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><a href="mailto:micaela.caro@upch.pe">micaela.caro@upch.pe</a></td>
+    <td align="center" valign="top" width="25%"><a href="mailto:franccesca.solis@upch.pe">franccesca.solis@upch.pe</a></td>
+    <td align="center" valign="top" width="25%"><a href="mailto:jhamil.soto@upch.pe">jhamil.soto@upch.pe</a></td>
+    <td align="center" valign="top" width="25%"><a href="mailto:barbara.zevallos@upch.pe">barbara.zevallos@upch.pe</a></td>
   </tr>
 </table>
 
