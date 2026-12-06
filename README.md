@@ -61,26 +61,26 @@ Prototipo de bajo costo pensado para personas con esclerosis lateral amiotrófic
 
 <table align="center">
   <tr>
-    <td align="center" width="25%">
-      <img src="https://github.com/user-attachments/assets/f6338250-5cfc-48d5-831e-4eec4c2b4f4d" width="130px;" style="border-radius:50%;" alt="Foto de Micaela"/><br>
+    <td align="center" valign="top" width="25%">
+      <img src="assets/equipo/micaela.png" width="130" height="130" alt="Foto de Micaela"/><br>
       <b>Micaela Alejandra Caro Córdova</b><br>
       <i>Grabó sesiones EOG con OpenSignals y entrenó la red neuronal final con características wavelet en Edge Impulse.</i><br><br>
       <a href="mailto:micaela.caro@upch.pe">micaela.caro@upch.pe</a>
     </td>
-    <td align="center" width="25%">
-      <img src="assets/equipo/franccesca.svg" width="130px;" alt="Iniciales de Franccesca"/><br>
+    <td align="center" valign="top" width="25%">
+      <img src="assets/equipo/franccesca.svg" width="130" height="130" alt="Iniciales de Franccesca"/><br>
       <b>Franccesca Jazmín Solís Díaz</b><br>
       <i>Grabó y etiquetó sesiones EOG con OpenSignals; contribuyó a la preparación de datos y al diseño del protocolo de adquisición.</i><br><br>
       <a href="mailto:franccesca.solis@upch.pe">franccesca.solis@upch.pe</a>
     </td>
-    <td align="center" width="25%">
-      <img src="assets/equipo/jhamil.png" width="130px;" alt="Foto de Jhamil"/><br>
+    <td align="center" valign="top" width="25%">
+      <img src="assets/equipo/jhamil.png" width="130" height="130" alt="Foto de Jhamil"/><br>
       <b>Jhamil Alessandro Soto Vera</b><br>
       <i>Grabó sesiones EOG etiquetadas con el script de Python; hizo el análisis espectral y la comparación estadística entre izquierda y derecha.</i><br><br>
       <a href="mailto:jhamil.soto@upch.pe">jhamil.soto@upch.pe</a>
     </td>
-    <td align="center" width="25%">
-      <img src="assets/equipo/barbara.png" width="130px;" alt="Foto de Bárbara"/><br>
+    <td align="center" valign="top" width="25%">
+      <img src="assets/equipo/barbara.png" width="130" height="130" alt="Foto de Bárbara"/><br>
       <b>Bárbara Kassy Zevallos Chávez</b><br>
       <i>Grabó sesiones EOG etiquetadas con el script de Python; construyó los primeros modelos en Edge Impulse y desarrolló la interfaz de escritorio EyeTalk.</i><br><br>
       <a href="mailto:barbara.zevallos@upch.pe">barbara.zevallos@upch.pe</a>
