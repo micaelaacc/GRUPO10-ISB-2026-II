@@ -2,6 +2,8 @@
 
 # EyeTalk: Sistema de comunicación asistida mediante señales EOG
 
+> **Nota:** este documento es el planteamiento inicial del proyecto. La versión final (montaje adaptado con sensores EEG, clasificador con características wavelet y red neuronal en Edge Impulse, y resultados) está en [`Proyecto/`](../../Proyecto/README.md) y en el [informe final](../../Proyecto/Informe/Informe_Final_EyeTalk.pdf).
+
 
 ## Video de presentación
 
